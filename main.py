@@ -10,22 +10,32 @@ def main():
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
     pygame.init()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
     clock = pygame.time.Clock()
     dt = 0.0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    player.Player.containers = (updatable, drawable)
     my_player = player.Player(x, y)
+
+    # my_player.containers = (updatable, drawable)
+
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        screen.fill('black')
-        my.player.update(dt)
-        my_player.draw(screen)
-        pygame.display.flip()
-        dt = clock.tick(60) / 100
 
+        updatable.update(dt)
+        screen.fill('black')
+
+        # drawable.draw(screen)
+        for each in drawable:
+            each.draw(screen)
+        pygame.display.flip()
+
+        # limit the framerate to 60 FPS
+        dt = clock.tick(60) / 1000
 
 if __name__ == "__main__":
-
     main()
