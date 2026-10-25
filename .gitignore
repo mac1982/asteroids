@@ -9,3 +9,5 @@ game_state.jsonl
 
 # Virtual environments
 .venv
+
+game_events.jsonl
