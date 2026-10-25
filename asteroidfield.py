@@ -8,11 +8,10 @@ from constants import *
 Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]
 
 
-class AsteroidField(pygame.sprite.Sprite):
-
+class AsteroidField(pygame.sprite.Sprite): 
     containers: pygame.sprite.Group
 
-    edges: list[Edge] = 
+    edges: list[Edge] = [
         (
             pygame.Vector2(1, 0),
             lambda y: pygame.Vector2(-ASTEROID_MAX_RADIUS, y * SCREEN_HEIGHT),
@@ -40,7 +39,7 @@ class AsteroidField(pygame.sprite.Sprite):
         self.spawn_timer = 0.0
 
     def spawn(
-        self, radius: float, position: pygame.y, velocity: pygame.Vector2
+        self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2
     ) -> None:
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
