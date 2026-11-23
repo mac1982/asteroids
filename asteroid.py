@@ -1,6 +1,7 @@
-from constants import LINE_WIDTH
+from constants import LINE_WIDTH, ASTEROID_MIN_RADIUS
 import pygame
 import circleshape
+
 
 
 class Asteroid(circleshape.CircleShape):
@@ -16,4 +17,10 @@ class Asteroid(circleshape.CircleShape):
     def update(self, dt: float) -> None:
         self.position += self.velocity * dt
         
+
+    def split(self):
+        self.kill()
+        if self.radius <= ASTEROID_MIN_RADIUS:
+            return
         
+        pass
