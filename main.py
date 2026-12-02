@@ -48,7 +48,7 @@ def main():
                 if each.collides_with(other=each_shot):
                     log_event("asteroid_shot")
                     each_shot.kill()
-                    each.kill()
+                    each.split()
 
         screen.fill('black')
 

@@ -35,9 +35,9 @@ class Player(circleshape.CircleShape):
         if keys[pygame.K_d]:
             self.rotate(dt *-1)
         if keys[pygame.K_w]:
-            self.move(dt * -1)
+            self.move(dt )
         if keys[pygame.K_s]:
-            self.move(dt)
+            self.move(dt *-1)
         if keys[pygame.K_SPACE]:
             self.shoot_timer -= dt
             self.shoot()
